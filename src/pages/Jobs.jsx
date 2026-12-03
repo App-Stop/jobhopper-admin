@@ -128,17 +128,17 @@ const Jobs = () => {
         placeholder="Search job code, description, client or worker contact"
         filters={FILTERS}
         filter={filter}
-        onFilter={(value) => { setFilter(value); setFilters((old) => ({ ...old, status: [] })); setPage(1) }}
+        onFilter={(value) => { setFilter(value); setFilters({}); setPage(1) }}
         filterLabel="Filter by job status"
       />
 
-      <ListFilters fields={[
+      {filter === 'All' && <ListFilters fields={[
         { key: 'status', label: 'Exact statuses (multiple)', multiple: true, options: Object.values(FILTER_STATUSES).flat().filter((status) => status !== 'open') },
         { key: 'postType', label: 'Post type', options: ['open', 'direct_hire'] },
         { key: 'urgency', label: 'Urgency', options: ['standard', 'within_24h', 'asap'] },
         { key: 'from', label: 'Created from', type: 'date' }, { key: 'to', label: 'Created to', type: 'date' },
         { key: 'scheduledFrom', label: 'Scheduled from', type: 'date' }, { key: 'scheduledTo', label: 'Scheduled to', type: 'date' },
-      ]} onApply={(values) => { setFilters(values); setFilter('All'); setPage(1) }} />
+      ]} onApply={(values) => { setFilters(values); setPage(1) }} />}
       {loading && <p role="status">Loading jobs…</p>}
       {error && <p role="alert" className="text-rose-600">Couldn’t load jobs: {error}</p>}
       <AdminTable
