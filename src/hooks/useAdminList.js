@@ -45,5 +45,5 @@ export default function useAdminList(endpoint, key, params = {}, limit = 25) {
     }).catch((err) => { if (!controller.signal.aborted) setError(err.message) }).finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
   }, [endpoint, key, serialized, search, page, revision, limit])
-  return { rows: data[key] || [], counts: data.counts || {}, pagination: data.pagination, query, setQuery, page, setPage, error, loading, refresh }
+  return { rows: data[key] || [], counts: data.counts || {}, summary: data.summary, pagination: data.pagination, query, setQuery, page, setPage, error, loading, refresh }
 }

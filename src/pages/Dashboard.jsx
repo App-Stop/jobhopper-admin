@@ -184,6 +184,7 @@ const Dashboard = () => {
           label="Platform Revenue"
           value={cash(o?.revenue?.allTime ?? 0)}
           note={o ? `${formatMoney(o.revenue?.thisMonth ?? 0)} this month (UTC)` : undefined}
+          href={tabPath(adminPaths.transactions, 'Payments')}
         />
         <StatCard
           icon={Users}

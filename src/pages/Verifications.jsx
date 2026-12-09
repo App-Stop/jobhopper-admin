@@ -16,7 +16,7 @@ const Photos = ({ documents = {}, small = false }) => <div className="grid grid-
 </div>
 const Summary = ({ record }) => <div className="grid grid-cols-2 gap-3">
   {[
-    ['Method', methodName(record.method)], ['Country', record.documentCountry ?? '-'],
+    ['Method', methodName(record.method)],
     ['Attempt', record.attemptNumber ?? '-'], ['Submitted', formatDateTime(record.submittedAt)],
     ['Decision', decision(record)], ['Verified badge', record.isVerifiedBadge ? 'Yes' : 'No'],
     ['Trust score', record.trustScore ?? '-'],
@@ -114,7 +114,6 @@ export default function Verifications() {
     { key: 'worker', label: 'Worker', render: (row) => <button type="button" className="text-left" onClick={(e) => { e.stopPropagation(); open(row) }} aria-label={`Review ${row.worker?.fullName || 'worker'}`}><NameCell name={row.worker?.fullName || 'Unnamed worker'} sub={row.worker?.email} /></button> },
     { key: 'status', label: 'Status', render: (row) => <StatusPill status={row.status} overrides={STATUS_LABELS} /> },
     { key: 'method', label: 'Method', render: (row) => methodName(row.method) },
-    { key: 'documentCountry', label: 'Country', render: (row) => row.documentCountry || '-' },
     { key: 'submittedAt', label: 'Submitted', render: (row) => formatDateTime(row.submittedAt) },
     { key: 'decision', label: 'Decision', render: decision },
   ]
@@ -151,7 +150,7 @@ export default function Verifications() {
         {detail.attempts?.map((attempt, index) => <section key={attempt._id || index} className="admin-info-box flex flex-col gap-3">
           <h4 className="font-semibold">Attempt {attempt.attemptNumber ?? '-'}</h4>
           <StatusPill status={attempt.status} />
-          <p>{methodName(attempt.method)} · {attempt.documentCountry || '-'} · {formatDateTime(attempt.submittedAt)}</p>
+          <p>{methodName(attempt.method)} · {formatDateTime(attempt.submittedAt)}</p>
           <p>Decision: {decision(attempt)}</p>
           {attempt.rejectionReason && <p>Reason: {attempt.rejectionReason}</p>}
           {attempt.veriffSessionId && <p className="break-all">Veriff session: {attempt.veriffSessionId}</p>}

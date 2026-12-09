@@ -222,7 +222,7 @@ const Jobs = () => {
           {selectedJob.payment ? <div className="admin-info-box">
             <p className="admin-info-label">Payment</p>
             <p>{selectedJob.payment.status || 'Unknown'} · Escrow: {selectedJob.payment.escrowStatus || '—'}</p>
-            {['serviceFee', 'platformFee', 'priorityFee', 'tax', 'total', 'refundedAmount'].map((key) => <p key={key}>{({ serviceFee: 'Service fee', platformFee: 'Platform fee', priorityFee: 'Priority fee', tax: 'Tax', total: 'Total', refundedAmount: 'Refunded' })[key]}: {money(selectedJob.payment[key])}</p>)}
+            {['serviceFee', 'platformFee', 'priorityFee', 'tax', 'total', 'refundedAmount'].map((key) => <p key={key}>{({ serviceFee: 'Service fee', platformFee: 'Platform fee', priorityFee: 'ASAP fee', tax: 'Tax', total: 'Total', refundedAmount: 'Refunded' })[key]}: {money(selectedJob.payment[key])}</p>)}
             {selectedJob.payment.refunds?.map((refund) => <p key={refund._id}>Refund {money(refund.total)} · {refund.status} · {formatDate(refund.createdAt)}</p>)}
           </div> : <p>No payment recorded.</p>}
           {selectedJob.cancellation && <div className="admin-info-box">

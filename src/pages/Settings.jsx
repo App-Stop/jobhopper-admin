@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { ListChecks, Receipt, Scale, ShieldCheck, Wallet, Zap } from 'lucide-react'
+import { ListChecks, Receipt, Scale, Wallet, Zap } from 'lucide-react'
 import { AdminHeader } from './AdminParts'
 import { apiRequest } from '../api/client'
 
@@ -210,8 +210,6 @@ const FieldOptions = () => {
 
 const Settings = () => {
   const [values, setValues] = useState(DEFAULTS)
-  // Veriff toggle (boolean, kept apart from the numeric fields).
-  const [veriff, setVeriff] = useState(false)
   const [loadError, setLoadError] = useState(null)
   const [loadAttempt, setLoadAttempt] = useState(0)
 
@@ -225,10 +223,9 @@ const Settings = () => {
       try {
         const res = await apiRequest('/admin/settings')
         const d = res?.data || {}
-        if (KEYS.some((key) => typeof d[key] !== 'number') || typeof d.veriffEnabled !== 'boolean') throw new Error('The server returned incomplete platform settings.')
+        if (KEYS.some((key) => typeof d[key] !== 'number')) throw new Error('The server returned incomplete platform settings.')
         const live = Object.fromEntries(KEYS.map((k) => [k, d[k] ?? DEFAULTS[k]]))
         setValues(live)
-        setVeriff(d.veriffEnabled === true)
       } catch (err) {
         setLoadError(err.message || 'Failed to load the current fee settings.')
       }
@@ -258,7 +255,7 @@ const Settings = () => {
     <div className="admin-page">
       <AdminHeader
         title="Fees & Platform"
-        subtitle="View marketplace-wide fees, time windows and verification rules. These settings are read-only."
+        subtitle="View marketplace-wide fees and time windows. These settings are read-only."
       />
 
       <div className="admin-settings">
@@ -302,34 +299,6 @@ const Settings = () => {
             </section>
           ))}
 
-          <section className="admin-card">
-            <div className="admin-card-head justify-start">
-              <span className="admin-settings-group-icon">
-                <ShieldCheck strokeWidth={1.75} />
-              </span>
-              <div className="min-w-0">
-                <h2 className="admin-card-title">Worker verification</h2>
-                <p className="admin-card-hint">How submitted worker ID photos are checked.</p>
-              </div>
-            </div>
-            <label className="admin-setting">
-              <div className="admin-setting-text">
-                <p className="admin-setting-label">Automatic checks with Veriff</p>
-                <p className="admin-setting-hint">
-                  On: ID photos are also sent to Veriff for an automatic decision. Off: every submission waits for
-                  an admin in the Verification Queue. If Veriff isn&apos;t configured on the server, workers can&apos;t
-                  submit while this is on.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                aria-label="Automatic checks with Veriff"
-                className="size-5 accent-primary"
-                checked={veriff}
-                disabled
-              />
-            </label>
-          </section>
         </div>
 
         <section className="admin-card admin-simulator">

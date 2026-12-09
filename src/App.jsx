@@ -9,6 +9,7 @@ import Disputes from './pages/Disputes'
 import Categories from './pages/Categories'
 import Settings from './pages/Settings'
 import Payouts from './pages/Payouts'
+import Transactions from './pages/Transactions'
 import OpenRequests from './pages/OpenRequests'
 import Account from './pages/Account'
 import Moderation from './pages/Moderation'
@@ -62,6 +63,7 @@ const App = () => {
       {page === 'jobs' && <Jobs />}
       {page === 'openRequests' && <OpenRequests />}
       {page === 'payouts' && <Payouts />}
+      {page === 'transactions' && <Transactions />}
       {page === 'disputes' && <Disputes />}
       {page === 'supportTickets' && <Moderation key="support" kind="support-tickets" />}
       {page === 'userReports' && <Moderation key="reports" kind="user-reports" />}

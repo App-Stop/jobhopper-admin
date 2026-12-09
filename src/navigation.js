@@ -6,6 +6,7 @@ export const adminPaths = {
   jobs: '/jobs',
   openRequests: '/open-requests',
   payouts: '/payouts',
+  transactions: '/transactions',
   disputes: '/disputes',
   notifications: '/notifications',
   categories: '/categories',

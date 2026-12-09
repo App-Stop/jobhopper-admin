@@ -10,6 +10,7 @@ import {
   SlidersHorizontal,
   LogOut,
   Bell,
+  Receipt,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import logo from '../assets/logo.png'
@@ -44,6 +45,7 @@ const NAV = [
   { page: 'jobs', label: 'Jobs', icon: Briefcase },
   { page: 'openRequests', label: 'Open Requests', icon: Inbox },
   { page: 'payouts', label: 'Payouts', icon: Banknote },
+  { page: 'transactions', label: 'Transactions', icon: Receipt },
   { page: 'disputes', label: 'Disputes', icon: AlertTriangle },
   { page: 'supportTickets', label: 'Support Tickets', icon: Inbox },
   { page: 'userReports', label: 'User Reports', icon: ShieldCheck },
