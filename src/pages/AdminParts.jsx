@@ -253,7 +253,7 @@ export const AdminTable = ({ title, action, columns, rows = [], empty = 'Nothing
               </tr>
             ) : (
               rows.map((row, idx) => (
-                <tr key={row._id || row.id || idx} onClick={onRowClick ? () => onRowClick(row) : undefined}>
+                <tr key={row._id || row.id || idx} className={onRowClick ? 'admin-row-clickable' : undefined} onClick={onRowClick ? () => onRowClick(row) : undefined}>
                   {columns.map((col) => (
                     <td
                       key={col.key}

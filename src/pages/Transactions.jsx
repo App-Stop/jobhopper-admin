@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Eye } from 'lucide-react'
+import { ChevronRight, Eye } from 'lucide-react'
 import { AdminHeader, AdminModal, AdminTable, AdminToolbar, NameCell, Pager, RefreshButton, StatusPill } from './AdminParts'
 import { apiRequest } from '../api/client'
 import { initialTab } from '../navigation'
@@ -148,12 +148,18 @@ const Transactions = () => {
     { key: 'date', label: 'Date', render: (t) => formatDate(t.createdAt) },
     {
       key: 'action',
-      label: 'Details',
+      label: '',
       align: 'right',
       render: (t) => (
         <div className="admin-row-actions">
-          <button type="button" className="btn btn-sm btn-outline" onClick={() => openDetail(t)}>
-            <Eye strokeWidth={2} /> View
+          <button
+            type="button"
+            className="admin-row-open"
+            aria-label={`View ${typeLabel(t.type).toLowerCase()} ${t.job?.jobCode || ''}`.trim()}
+            title="View details"
+            onClick={(e) => { e.stopPropagation(); openDetail(t) }}
+          >
+            <ChevronRight strokeWidth={2} />
           </button>
         </div>
       ),
@@ -213,7 +219,7 @@ const Transactions = () => {
           <button type="button" className="btn btn-sm btn-outline" onClick={() => refresh()}>Retry</button>
         </div>
       ) : (
-        <AdminTable dense stackBelow={720} columns={columns} rows={rows} empty={loading ? 'Loading…' : 'No transactions match your filters.'} />
+        <AdminTable dense stackBelow={720} onRowClick={openDetail} columns={columns} rows={rows} empty={loading ? 'Loading…' : 'No transactions match your filters.'} />
       )}
 
       {!error && <Pager page={page} totalPages={totalPages} onPage={setPage} />}
