@@ -179,7 +179,9 @@ const ACTION_KEYS = new Set(['action', 'actions'])
  * overflows it, and if so switches to the stacked (label/value) layout. It switches back once the
  * wrapper is wider than the table needed. Runs in layout effects, so the user never sees the overflow.
  */
-const useStackedLayout = (rows, columnCount) => {
+// With `stackBelow` (px), the table stays a table and scrolls sideways until its container is
+// narrower than that; without it, the table stacks as soon as it overflows.
+const useStackedLayout = (rows, columnCount, stackBelow) => {
   const wrapRef = useRef(null)
   const neededWidth = useRef(0)
   const [stacked, setStacked] = useState(false)
@@ -195,6 +197,10 @@ const useStackedLayout = (rows, columnCount) => {
     if (!wrap) return undefined
     const check = () => {
       const available = wrap.clientWidth
+      if (stackBelow) {
+        setStacked(available < stackBelow)
+        return
+      }
       if (stacked) {
         if (available >= neededWidth.current) setStacked(false)
         return
@@ -208,14 +214,15 @@ const useStackedLayout = (rows, columnCount) => {
     const observer = new ResizeObserver(check)
     observer.observe(wrap)
     return () => observer.disconnect()
-  }, [stacked, rows, columnCount])
+  }, [stacked, rows, columnCount, stackBelow])
 
   return [wrapRef, stacked]
 }
 
 // `columns`: [{ key, label, render?, align? }] — `render` receives the row.
-export const AdminTable = ({ title, action, columns, rows = [], empty = 'Nothing to show yet.', compact = false, onRowClick }) => {
-  const [wrapRef, stacked] = useStackedLayout(rows, columns.length)
+// `dense`: tighter cells that never wrap, for wide lists; pair it with `stackBelow`.
+export const AdminTable = ({ title, action, columns, rows = [], empty = 'Nothing to show yet.', compact = false, dense = false, stackBelow, onRowClick }) => {
+  const [wrapRef, stacked] = useStackedLayout(rows, columns.length, stackBelow)
   const alignClass = (col) => (col.align === 'right' ? 'text-right' : 'text-left')
 
   return (
@@ -227,11 +234,11 @@ export const AdminTable = ({ title, action, columns, rows = [], empty = 'Nothing
         </div>
       )}
       <div className="admin-table-wrap" ref={wrapRef}>
-        <table className={`admin-table ${compact ? 'admin-table--compact' : ''} ${stacked ? 'admin-table--stacked' : ''}`}>
+        <table className={`admin-table ${compact ? 'admin-table--compact' : ''} ${dense ? 'admin-table--dense' : ''} ${stacked ? 'admin-table--stacked' : ''}`}>
           <thead>
             <tr>
               {columns.map((col) => (
-                <th key={col.key} className={alignClass(col)}>
+                <th key={col.key} className={alignClass(col)} data-actions={ACTION_KEYS.has(col.key) || undefined}>
                   {col.label}
                 </th>
               ))}

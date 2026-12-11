@@ -7,10 +7,10 @@ import useAdminList from '../hooks/useAdminList'
 import ListFilters from './ListFilters'
 import { formatDate, formatDateTime, formatMoney } from '../constants'
 import {
+  DISPLAY_STATUS,
   ESCROW_STATUS,
   REVENUE_STATE,
   TABS,
-  TRANSACTION_STATUS,
   revenueCell,
   revenueExplanation,
   tabCount,
@@ -21,7 +21,7 @@ import {
 const statusOptions = (config) => Object.entries(config).map(([value, { label }]) => ({ value, label }))
 
 const FILTER_FIELDS = [
-  { key: 'status', label: 'Payment status', multiple: true, options: statusOptions(TRANSACTION_STATUS) },
+  { key: 'displayStatus', label: 'Payment status', multiple: true, options: statusOptions(DISPLAY_STATUS) },
   { key: 'escrowStatus', label: 'Escrow status', multiple: true, options: statusOptions(ESCROW_STATUS) },
   { key: 'from', label: 'Created from', type: 'date' },
   { key: 'to', label: 'Created to', type: 'date' },
@@ -140,8 +140,8 @@ const Transactions = () => {
       label: 'Status',
       render: (t) => (
         <div className="flex flex-col items-start gap-1">
-          <StatusPill status={t.status} overrides={TRANSACTION_STATUS} />
-          {t.escrowStatus && <span className="text-[12px] text-muted">Escrow: {ESCROW_STATUS[t.escrowStatus]?.label || t.escrowStatus}</span>}
+          <StatusPill status={t.displayStatus} overrides={DISPLAY_STATUS} />
+          {t.displayStatus === 'success' && t.escrowStatus && <span className="text-[12px] text-muted">Escrow: {ESCROW_STATUS[t.escrowStatus]?.label || t.escrowStatus}</span>}
         </div>
       ),
     },
@@ -213,7 +213,7 @@ const Transactions = () => {
           <button type="button" className="btn btn-sm btn-outline" onClick={() => refresh()}>Retry</button>
         </div>
       ) : (
-        <AdminTable columns={columns} rows={rows} empty={loading ? 'Loading…' : 'No transactions match your filters.'} />
+        <AdminTable dense stackBelow={720} columns={columns} rows={rows} empty={loading ? 'Loading…' : 'No transactions match your filters.'} />
       )}
 
       {!error && <Pager page={page} totalPages={totalPages} onPage={setPage} />}
@@ -236,7 +236,7 @@ const Transactions = () => {
           {detail && (
             <>
               <div className="flex flex-wrap items-center gap-2">
-                <StatusPill status={detail.status} overrides={TRANSACTION_STATUS} />
+                <StatusPill status={detail.displayStatus} overrides={DISPLAY_STATUS} />
                 {detail.escrowStatus && <StatusPill status={detail.escrowStatus} overrides={ESCROW_STATUS} />}
                 {detail.paymentIntentStatus && <span className="text-[13px] text-muted">Stripe payment: {detail.paymentIntentStatus}</span>}
               </div>
@@ -300,7 +300,7 @@ const Transactions = () => {
                   {detail.relatedTransaction ? (
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="tabular-nums text-dark-900">{formatMoney(detail.relatedTransaction.total)}</span>
-                      <StatusPill status={detail.relatedTransaction.status} overrides={TRANSACTION_STATUS} />
+                      <StatusPill status={detail.relatedTransaction.displayStatus} overrides={DISPLAY_STATUS} />
                       <button
                         type="button"
                         className="btn btn-sm btn-outline"

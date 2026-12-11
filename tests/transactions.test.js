@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { revenueCell, revenueExplanation, tabCount, tabType, typeLabel } from '../src/utils/transactions.js'
+import { DISPLAY_STATUS, REVENUE_STATE, revenueCell, revenueExplanation, tabCount, tabType, typeLabel } from '../src/utils/transactions.js'
 
 test('tabs map to the type filter', () => {
   assert.equal(tabType('All'), '')
@@ -43,4 +43,16 @@ test('type labels and revenue explanations', () => {
   assert.match(revenueExplanation({ type: 'refund', revenue: { state: 'none' } }), /not revenue/)
   assert.match(revenueExplanation({ type: 'payment', revenue: { state: 'none' } }), /refunded in full/)
   assert.match(revenueExplanation({ type: 'payment', revenue: { state: 'pending' } }), /held/)
+})
+
+test('every display status has a label and a modifier', () => {
+  for (const value of ['success', 'pending', 'partially_refunded', 'refunded', 'failed']) {
+    assert.equal(typeof DISPLAY_STATUS[value]?.label, 'string', value)
+    assert.equal(typeof DISPLAY_STATUS[value]?.modifier, 'string', value)
+  }
+})
+
+test('revenue pending reads differently from payment pending', () => {
+  assert.equal(REVENUE_STATE.pending.label, 'Not earned yet')
+  assert.notEqual(REVENUE_STATE.pending.label, DISPLAY_STATUS.pending.label)
 })

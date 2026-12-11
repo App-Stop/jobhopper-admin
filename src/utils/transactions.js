@@ -1,10 +1,12 @@
 // Display rules for GET /admin/transactions (payments and refunds).
 
-// Backend TRANSACTION_STATUSES.
-export const TRANSACTION_STATUS = {
+// Backend TRANSACTION_DISPLAY_STATUSES: the one payment status to show.
+// The backend derives it from type, status and escrowStatus; never combine those here.
+export const DISPLAY_STATUS = {
+  success: { label: 'Success', modifier: 'active' },
   pending: { label: 'Pending', modifier: 'pending' },
-  processing: { label: 'Processing', modifier: 'pending' },
-  succeeded: { label: 'Succeeded', modifier: 'active' },
+  partially_refunded: { label: 'Partially refunded', modifier: 'inactive' },
+  refunded: { label: 'Refunded', modifier: 'inactive' },
   failed: { label: 'Failed', modifier: 'suspended' },
 }
 
@@ -52,7 +54,7 @@ export const revenueCell = (row, field) => {
 
 export const REVENUE_STATE = {
   earned: { label: 'Earned', modifier: 'active' },
-  pending: { label: 'Pending', modifier: 'pending' },
+  pending: { label: 'Not earned yet', modifier: 'pending' }, // backend value stays `pending`
   none: { label: 'No revenue', modifier: 'inactive' },
 }
 

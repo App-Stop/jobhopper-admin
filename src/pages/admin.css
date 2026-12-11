@@ -397,6 +397,39 @@
   @apply inline-block mr-1 align-middle;
 }
 
+/* Dense: wide lists (transactions) keep one line per row on laptops. Cells don't wrap,
+   long names and emails are cut with an ellipsis, and the wrap scrolls sideways if needed,
+   with the actions column pinned to the right edge. */
+.admin-table--dense:not(.admin-table--stacked) th,
+.admin-table--dense:not(.admin-table--stacked) td {
+  @apply px-2.5;
+}
+
+.admin-table--dense:not(.admin-table--stacked) td {
+  @apply py-2.5 whitespace-nowrap;
+}
+
+.admin-table--dense:not(.admin-table--stacked) .admin-name-cell {
+  @apply gap-2;
+}
+
+.admin-table--dense:not(.admin-table--stacked) .admin-name-cell > div {
+  @apply max-w-[150px];
+}
+
+.admin-table--dense:not(.admin-table--stacked) .admin-avatar {
+  @apply size-7 text-[11px];
+}
+
+.admin-table--dense:not(.admin-table--stacked) th[data-actions],
+.admin-table--dense:not(.admin-table--stacked) td[data-actions] {
+  @apply sticky right-0 z-[1];
+}
+
+.admin-table--dense:not(.admin-table--stacked) td[data-actions] {
+  @apply bg-white shadow-[-8px_0_8px_-8px_rgb(0_0_0/0.12)];
+}
+
 /* Stacked layout: each row becomes a block of label/value pairs. */
 .admin-table--stacked,
 .admin-table--stacked tbody {
